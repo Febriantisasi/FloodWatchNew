@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1728">
+  <title>FloodWatch | Monitoring Banjir IoT</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">≋</div><div><strong>FloodWatch</strong><span>IoT-Based Flood Monitoring & Early Warning</span></div></div>
+    <div class="connection"><i id="connectionDot"></i><span id="connectionText">Menghubungkan...</span></div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">PEMANTAUAN REAL-TIME</p><h1>Dashboard Monitoring<br><em>Ketinggian Air</em></h1>
+      <p class="sub">Pemantauan data sensor, perubahan ketinggian air, dan peringatan dini risiko banjir.</p></div>
+      <div class="updated">PEMBARUAN TERAKHIR<strong id="lastUpdate">—</strong><small id="nextUpdate">Memuat data ThingSpeak</small></div>
+    </section>
+
+    <section class="status-banner" id="statusBanner">
+      <div class="status-symbol" id="statusSymbol">…</div>
+      <div><span class="eyebrow">STATUS RISIKO SAAT INI</span><h2 id="riskStatus">Menunggu data</h2><p id="riskMessage">Dashboard sedang mengambil data dari ThingSpeak.</p></div>
+      <div class="status-level" id="riskLevel">—</div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric primary"><div class="metric-head"><span>Ketinggian air</span><span class="metric-icon">↕</span></div><div class="metric-value"><strong id="waterLevel">—</strong><small>cm</small></div><p id="levelNote">Menunggu pembacaan sensor</p></article>
+      <article class="metric"><div class="metric-head"><span>Jarak sensor ke air</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="distance">—</strong><small>cm</small></div><p>Nilai mentah sensor ultrasonik</p></article>
+      <article class="metric"><div class="metric-head"><span>Laju perubahan air</span><span class="metric-icon">↗</span></div><div class="metric-value"><strong id="riseRate">—</strong><small>cm/menit</small></div><p id="rateNote">Dihitung dari dua data terakhir</p></article>
+      <article class="metric"><div class="metric-head"><span>Jumlah data tersimpan</span><span class="metric-icon">▤</span></div><div class="metric-value"><strong id="dataCount">0</strong><small>data</small></div><p>Riwayat yang dimuat dari ThingSpeak</p></article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel chart-panel"><div class="panel-title"><div><span class="eyebrow">TREN SENSOR</span><h3>Grafik ketinggian air</h3></div><span class="live-pill">● LIVE</span></div><div class="chart-wrap"><canvas id="levelChart"></canvas></div></article>
+      <article class="panel"><div class="panel-title"><div><span class="eyebrow">DISTRIBUSI STATUS</span><h3>Kategori risiko</h3></div></div><div class="risk-list">
+        <div class="risk-row"><span class="risk-dot safe"></span><div><strong>Aman</strong><small>Ketinggian ≤ 2 cm</small></div><b id="safeCount">0</b></div>
+        <div class="risk-row"><span class="risk-dot warning"></span><div><strong>Waspada</strong><small>Ketinggian > 2 hingga 50 cm</small></div><b id="warningCount">0</b></div>
+        <div class="risk-row"><span class="risk-dot danger"></span><div><strong>Bahaya</strong><small>Ketinggian > 50 cm</small></div><b id="dangerCount">0</b></div>
+      </div><div class="threshold-note">Ambang kategori dapat disesuaikan pada file <code>script.js</code> berdasarkan tinggi pemasangan sensor dan kedalaman lokasi.</div></article>
+    </section>
+
+    <section class="panel history-panel"><div class="panel-title"><div><span class="eyebrow">PENCATATAN</span><h3>Riwayat pengukuran</h3></div><div class="history-actions"><button id="notifyButton" class="refresh-btn">♧ Aktifkan notifikasi</button><button id="refreshButton" class="refresh-btn">↻ Perbarui data</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Waktu</th><th>Jarak sensor</th><th>Ketinggian air</th><th>Laju perubahan</th><th>Status</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">Mengambil data...</td></tr></tbody></table></div>
+    </section>
+
+    <footer><span>FloodWatch · Proyek Praktik IoT-Cerdas</span><span>Sumber data: ThingSpeak Channel <b>3610695</b></span></footer>
+    <div id="errorBox" class="error-box" hidden></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
